@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Livraria</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #ece9e6, #ffffff);
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .livro {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            box-shadow: 0px 0px 8px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .ok {
+            background: #c8f7c5;
+        }
+
+        .no {
+            background: #f7c5c5;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📚 Livraria</h1>
+
+    <form method="POST">
+        <input type="text" name="autor" placeholder="Autor">
+        <input type="number" name="preco" placeholder="Preço máximo">
+
+        <label>
+            <input type="checkbox" name="disponivel">
+            Apenas disponíveis
+        </label>
+
+        <br>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if livros %}
+        <h2>Resultados</h2>
+    {% endif %}
+
+    {% for livro in livros %}
+    <div class="livro">
+        <h3>{{ livro.titulo }}</h3>
+        <p><b>Autor:</b> {{ livro.autor }}</p>
+        <p><b>Preço:</b> R$ {{ livro.preco }}</p>
+
+        {% if livro.disponivel %}
+            <span class="badge ok">Disponível</span>
+        {% else %}
+            <span class="badge no">Indisponível</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
